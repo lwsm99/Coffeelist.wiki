@@ -5,6 +5,10 @@ Took multiple sheets of paper and put single strokes or blocks of 5 onto it. Tri
 
 Uploaded these sheets of paper and used [Label Studio](https://labelstud.io/) to label the strokes
 
+## Labels
+* Single (Single Strokes)
+* Block (Blocks of 5 Strokes)
+
 ## Research Sources for Bounding Boxes and Labels:
 https://albumentations.ai/docs/getting_started/bounding_boxes_augmentation/
 
