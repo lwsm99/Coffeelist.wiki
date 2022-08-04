@@ -3,7 +3,7 @@
 ## Process
 Took multiple sheets of paper and put single strokes or blocks of 5 onto it. Tried using different styles, paper types, pens and when taking a photo used distinct backgrounds, angles and shadow over them on purpose.
 
-Uploaded these sheets of paper and used [Label Studio](https://labelstud.io/) to label the strokes
+Uploaded these sheets of paper and used [Label Studio](https://labelstud.io/) to label the strokes. Afterwards the data has been exported as Pascal VOC XML which is a popular format used for object detection and image segmentation. 
 
 ## Labels
 * Single (Single Strokes)
