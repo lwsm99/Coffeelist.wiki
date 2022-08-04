@@ -7,7 +7,11 @@ Uploaded these sheets of paper and used [Label Studio](https://labelstud.io/) to
 
 ## Research Sources for Bounding Boxes and Labels:
 https://albumentations.ai/docs/getting_started/bounding_boxes_augmentation/
+
 https://keymakr.com/blog/what-are-bounding-boxes/
+
 https://keymakr.com/image-annotation-overview.php
+
 https://www.v7labs.com/blog/bounding-box-annotation
+
 https://labelstud.io/guide/
