@@ -19,3 +19,5 @@ https://keymakr.com/image-annotation-overview.php
 https://www.v7labs.com/blog/bounding-box-annotation
 
 https://labelstud.io/guide/
+
+https://www.youtube.com/watch?v=yqkISICHH-U
