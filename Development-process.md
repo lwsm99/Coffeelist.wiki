@@ -22,8 +22,13 @@ Afterwards we uploaded the images and used [Label Studio](https://labelstud.io/)
 
 ## Process
 
+# Research
+At first we tried to research more about object detection and the best models to use. Looked up bit about what models there are and their strengths & weaknesses. Afterwards took a closer look at the Tensorflow 2 Detection Model Zoo and also at YOLOv5.
+
 ## Research Sources
 * https://github.com/tensorflow/models/tree/master/research/object_detection
 * https://github.com/tensorflow/models/blob/master/research/object_detection/g3doc/tf2_detection_zoo.md
 * https://tensorflow-object-detection-api-tutorial.readthedocs.io/en/latest/
+* https://docs.ultralytics.com/
+* https://viso.ai/deep-learning/object-detection/
 * https://www.youtube.com/watch?v=yqkISICHH-U
