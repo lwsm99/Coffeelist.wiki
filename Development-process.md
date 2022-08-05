@@ -9,15 +9,20 @@ Uploaded these sheets of paper and used [Label Studio](https://labelstud.io/) to
 * Single (Single Strokes)
 * Block (Blocks of 5 Strokes)
 
-## Research Sources for Bounding Boxes and Labels:
-https://albumentations.ai/docs/getting_started/bounding_boxes_augmentation/
+## Research Sources
+* https://albumentations.ai/docs/getting_started/bounding_boxes_augmentation/
+* https://keymakr.com/blog/what-are-bounding-boxes/
+* https://keymakr.com/image-annotation-overview.php
+* https://www.v7labs.com/blog/bounding-box-annotation
+* https://labelstud.io/guide/
+* https://www.youtube.com/watch?v=yqkISICHH-U
 
-https://keymakr.com/blog/what-are-bounding-boxes/
 
-https://keymakr.com/image-annotation-overview.php
+# Object Detection
 
-https://www.v7labs.com/blog/bounding-box-annotation
+## Process
 
-https://labelstud.io/guide/
-
-https://www.youtube.com/watch?v=yqkISICHH-U
+## Research Sources
+* https://github.com/tensorflow/models/tree/master/research/object_detection
+* https://github.com/tensorflow/models/blob/master/research/object_detection/g3doc/tf2_detection_zoo.md
+* https://tensorflow-object-detection-api-tutorial.readthedocs.io/en/latest/
