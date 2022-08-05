@@ -26,3 +26,4 @@ Uploaded these sheets of paper and used [Label Studio](https://labelstud.io/) to
 * https://github.com/tensorflow/models/tree/master/research/object_detection
 * https://github.com/tensorflow/models/blob/master/research/object_detection/g3doc/tf2_detection_zoo.md
 * https://tensorflow-object-detection-api-tutorial.readthedocs.io/en/latest/
+* https://www.youtube.com/watch?v=yqkISICHH-U
