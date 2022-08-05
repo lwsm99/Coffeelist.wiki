@@ -22,7 +22,7 @@ Afterwards we uploaded the images and used [Label Studio](https://labelstud.io/)
 
 ## Process
 
-# Research
+### Research
 At first we tried to research more about object detection and the best models to use. Looked up bit about what models there are and their strengths & weaknesses. Afterwards took a closer look at the Tensorflow 2 Detection Model Zoo and also at YOLOv5.
 
 ## Research Sources
