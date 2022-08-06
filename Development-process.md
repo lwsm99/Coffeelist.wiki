@@ -20,9 +20,24 @@ Afterwards we uploaded the images and used [Label Studio](https://labelstud.io/)
 
 # Object Detection
 
-## Process
+## Name Detection
 
-## Research
+### Process
+As per recommendation we decided to use Tesseract for the Name Detection. We tried to use test it on our current data and noticed, that the detection rate for handwriting is awful. So we researched a little and found out that you can train Tesseract to recognize Handwriting but even after intensive training the Accuracy won't be higher than 90% which means that every 10th Letter will probably be wrong, this doesn't seem to be worth it in our use-case, so we would just expect the user to print out a digital list with names or add the names later on after the data has been exported.
+
+So we adjusted the Dataset a little by adding tables with printed names instead of handwritten names.
+
+### Research Sources
+* https://www.youtube.com/watch?v=6DjFscX4I_c
+* https://tesseract-ocr.github.io/tessdoc/
+* https://arxiv.org/ftp/arxiv/papers/1003/1003.5893.pdf
+
+
+## Stroke Detection
+
+### Process
+
+### Research
 At first we tried to research more about object detection and the best models to use. Looked up bit about what models there are and their strengths & weaknesses. Afterwards took a closer look at the Tensorflow 2 Detection Model Zoo and also at YOLOv5.
 Two-stage detectors (e.g. R-CNN Networks) vs One-stage detectors (e.g. YOLO, SSD, RetinaNet). One-stage Detectors predict bounding boxes immediately and skip object region proposal. Which therefore makes them faster on average and also simpler to train. 
 
@@ -30,7 +45,7 @@ Our project is rather simple, since we're only using single images for object de
 
 [SSD MobileNet V2 FPNLite 640x640](http://download.tensorflow.org/models/object_detection/tf2/20200711/ssd_mobilenet_v2_fpnlite_640x640_coco17_tpu-8.tar.gz)
 
-## Research Sources
+### Research Sources
 * https://github.com/tensorflow/models/tree/master/research/object_detection
 * https://github.com/tensorflow/models/blob/master/research/object_detection/g3doc/tf2_detection_zoo.md
 * https://tensorflow-object-detection-api-tutorial.readthedocs.io/en/latest/
