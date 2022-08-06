@@ -28,6 +28,8 @@ Two-stage detectors (e.g. R-CNN Networks) vs One-stage detectors (e.g. YOLO, SSD
 
 Our project is rather simple, since we're only using single images for object detection instead of video, we want to settle for an Algorithm using one-stage object detection. The choice is now between YOLO, SSD and RetinaNet. We have to find out if we want to sacrifice speed or accuracy and which of those will produce the best user experience. SSD & RetinaNet seem to be more accurate while YOLO seems to be faster than these two. But since we only use single images instead of videos, the speed shouldn't matter too much as long as it's rather balanced. We decided to settle with SSD for now since it's easy to use with Tensorflow and has multiple choices in the TensorFlow 2 Detection Model Zoo, with some faster and others more accurate while also being a good choice because of their mobile support.
 
+[SSD MobileNet V2 FPNLite 640x640](http://download.tensorflow.org/models/object_detection/tf2/20200711/ssd_mobilenet_v2_fpnlite_640x640_coco17_tpu-8.tar.gz)
+
 ## Research Sources
 * https://github.com/tensorflow/models/tree/master/research/object_detection
 * https://github.com/tensorflow/models/blob/master/research/object_detection/g3doc/tf2_detection_zoo.md
