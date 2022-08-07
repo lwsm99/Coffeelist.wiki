@@ -25,7 +25,7 @@ Afterwards we uploaded the images and used [Label Studio](https://labelstud.io/)
 ### Process
 As per recommendation we decided to use Tesseract for the Name Detection. We tried to use test it on our current data and noticed, that the detection rate for handwriting is awful. So we researched a little and found out that you can train Tesseract to recognize Handwriting but even after intensive training the Accuracy won't be higher than 90% which means that every 10th Letter will probably be wrong, this doesn't seem to be worth the time and ressources in our use-case, so we would just expect the user to print out a digital list with names or add the names later on after the data has been exported.
 
-So we adjusted the Dataset a little by adding tables with printed names instead of handwritten names.
+So we adjusted the Dataset a little by adding tables with printed names instead of handwritten names. Afterwards we implemented the name recognition but there were a lot of false positives and random inputs from Tesseract. To get around this we got the average x position of all the Inputs with a confidence rate of > 66% to ensure most of them are actual names. Afterwards we tested if the inputs were in the range (+-250) of the average x. This worked rather well but still needs some optimization. Then we appended the Names with a smiliar y to combine first, second and last names and saved the coordinates to later compare them with the coffee strokes.
 
 ### Research Sources
 * https://www.youtube.com/watch?v=6DjFscX4I_c
