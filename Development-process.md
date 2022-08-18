@@ -25,7 +25,9 @@ Afterwards we uploaded the images and used [Label Studio](https://labelstud.io/)
 ### Process
 As per recommendation we decided to use Tesseract for the Name Detection. We tried to use test it on our current data and noticed, that the detection rate for handwriting is awful. So we researched a little and found out that you can train Tesseract to recognize Handwriting but even after intensive training the Accuracy won't be higher than 90% which means that every 10th Letter will probably be wrong, this doesn't seem to be worth the time and ressources in our use-case, so we would just expect the user to print out a digital list with names or add the names later on after the data has been exported.
 
-So we adjusted the Dataset a little by adding tables with printed names instead of handwritten names. Afterwards we implemented the name recognition but there were a lot of false positives and random inputs from Tesseract. To get around this we got the average x position of all the Inputs with a confidence rate of > 66% to ensure most of them are actual names. Afterwards we tested if the inputs were in the range (+-250) of the average x. This worked rather well but still needs some optimization. Then we appended the Names with a smiliar y to combine first, second and last names and saved the coordinates to later compare them with the coffee strokes.
+So we adjusted the Dataset a little by adding tables with printed names instead of handwritten names. Afterwards we implemented the name recognition but there were a lot of false positives and random inputs from Tesseract. To get around this we got the average x position of all the Inputs with a confidence rate of > 66% to ensure most of them are actual names. Afterwards we tested if the inputs were in the range of the average x (+-250). This worked rather well but still needs some optimization. Then we appended the Names with a smiliar y to combine first, second and last names and saved the coordinates to later compare them with the coffee strokes.
+
+
 
 ### Research Sources
 * https://www.youtube.com/watch?v=6DjFscX4I_c
@@ -35,8 +37,6 @@ So we adjusted the Dataset a little by adding tables with printed names instead 
 
 ## Stroke Detection
 
-### Process
-
 ### Research
 At first we tried to research more about object detection and the best models to use. Looked up bit about what models there are and their strengths & weaknesses. Afterwards took a closer look at the Tensorflow 2 Detection Model Zoo and also at YOLOv5.
 Two-stage detectors (e.g. R-CNN Networks) vs One-stage detectors (e.g. YOLO, SSD, RetinaNet). One-stage Detectors predict bounding boxes immediately and skip object region proposal. Which therefore makes them faster on average and also simpler to train. 
@@ -44,6 +44,11 @@ Two-stage detectors (e.g. R-CNN Networks) vs One-stage detectors (e.g. YOLO, SSD
 Our project is rather simple, since we're only using single images for object detection instead of video, we want to settle for an Algorithm using one-stage object detection. The choice is now between YOLO, SSD and RetinaNet. We have to find out if we want to sacrifice speed or accuracy and which of those will produce the best user experience. SSD & RetinaNet seem to be more accurate while YOLO seems to be faster than these two. But since we only use single images instead of videos, the speed shouldn't matter too much as long as it's rather balanced. We decided to settle with SSD for now since it's easy to use with Tensorflow and has multiple choices in the TensorFlow 2 Detection Model Zoo, with some faster and others more accurate while also being a good choice because of their mobile support.
 
 [SSD MobileNet V2 FPNLite 640x640](http://download.tensorflow.org/models/object_detection/tf2/20200711/ssd_mobilenet_v2_fpnlite_640x640_coco17_tpu-8.tar.gz)
+
+### Process
+After deciding on a model, the setup has started. We first setup the virtual environment and installed Tensorflow Object Detection, Tensorflow Model Zoo models and CUDA + cuDNN from NVIDIA to train on the GPU. Installing all this was a lot of work because we met a lot of errors and dead ends. We did get it working after tons of work, but we still had problems with training on the GPU so the first training was run on a CPU. That was because we wanted to have a model for now so we can keep working on other stuff and wanted to improve the model later on.
+
+After the first training which had 2000 iterations, the loss rate did drop down to about 30%, but there's still a lot of improvement to be done. The model did detect Blocks pretty consistently, but for single strokes it had a low confidence rate and many false positives. So that's the weakness at the moment, but before improving that we focused on assigning the strokes to the names and output it into excel.
 
 ### Research Sources
 * https://github.com/tensorflow/models/tree/master/research/object_detection
@@ -54,3 +59,16 @@ Our project is rather simple, since we're only using single images for object de
 * https://bmcmedinformdecismak.biomedcentral.com/articles/10.1186/s12911-021-01691-8#Sec12
 * https://technostacks.com/blog/yolo-vs-ssd/#:~:text=YOLO%20vs%20SSD%20%E2%80%93%20Which%20Are,and%20computes%20a%20feature%20map.
 * https://www.youtube.com/watch?v=yqkISICHH-U
+* https://github.com/nicknochnack/TFODCourse
+* https://docs.nvidia.com/deeplearning/cudnn/install-guide/index.html
+
+## Assigning Strokes to Names
+
+### Process
+With the TensorFlow Library we were able to get an array full of bounding boxes of all the detections that had been made. Using that we built an array with the same structure as the names array (label, x-coordinate, y-coordinate, width, height) with x and y being the bottom left corner of the box. 
+
+Using this we could easily detect if the bounding boxes were in the range of the name. Using the bottom and top y-coordinates of the name plus a little buffer of 75, we could check if the bounding boxes were in that range. This works almost perfectly for multiple test images. 
+
+## Exporting the Data
+
+### Process
