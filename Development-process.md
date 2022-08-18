@@ -69,6 +69,6 @@ With the TensorFlow Library we were able to get an array full of bounding boxes 
 
 Using this we could easily detect if the bounding boxes were in the range of the name. Using the bottom and top y-coordinates of the name plus a little buffer of 75, we could check if the bounding boxes were in that range. This works almost perfectly for multiple test images. 
 
-## Exporting the Data
+# Exporting the Data
 
-### Process
+## Process
