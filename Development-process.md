@@ -72,3 +72,8 @@ Using this we could easily detect if the bounding boxes were in the range of the
 # Exporting the Data
 
 ## Process
+Exporting the data was fairly simple using the pandas library, we used the names array and cut the x, y, width & height out and exported that into an Excel sheet.
+
+## Research Sources
+* https://pandas.pydata.org/docs/
+* https://www.delftstack.com/de/howto/python-pandas/export-pandas-dataframe-to-excel-file/
