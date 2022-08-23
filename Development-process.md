@@ -50,7 +50,7 @@ After deciding on a model, the setup has started. I first setup the virtual envi
 
 After the first training which had 2000 iterations, the loss rate did drop down to about 30%, but there's still a lot of improvement to be done. The model did detect Blocks pretty consistently, but for single strokes it had a low confidence rate and many false positives. So that's the weakness at the moment, but before improving that I focused on assigning the strokes to the names and output it into Excel.
 
-After finishing the other stuff, I was able to do a training on the GPU with 2 more training images which did help a little. Since the single strokes were by far the biggest problem, I added another image with almost 800 Single Strokes and labeled all of them carefully by hand. After training with the new data with 10000 training steps instead of 2000...
+After finishing the other stuff, I was able to do a training on the GPU with 2 more training images which did help a little. Since the single strokes were by far the biggest problem, I added another image with almost 800 Single Strokes and labeled all of them carefully by hand. After training with the new data using 10000 training steps instead of 2000 the results weren't much better. So it's probably because some data is not good, next I will try training with only a few really good inputs.
 
 ### Research Sources
 * https://github.com/tensorflow/models/tree/master/research/object_detection
