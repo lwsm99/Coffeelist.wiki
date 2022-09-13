@@ -50,7 +50,7 @@ After deciding on a model, the setup has started. I first setup the virtual envi
 
 After the first training which had 2000 iterations, the loss rate did drop down to about 30%, but there's still a lot of improvement to be done. The model did detect Blocks pretty consistently, but for single strokes it had a low confidence rate and many false positives. So that's the weakness at the moment, but before improving that I focused on assigning the strokes to the names and output it into Excel.
 
-After finishing the other stuff, I was able to do a training on the GPU with 2 more training images which did help a little. Since the single strokes were by far the biggest problem, I added another image with almost 800 Single Strokes and labeled all of them carefully by hand. After training with the new data using 10000 training steps instead of 2000 the results weren't much better. So I took a look at the data, there were some incorrect and inaccurate labels which I had to remove. I trained 2 more models with each being better than the last even with only 3000 and 2000 steps, but it's still not good enough. Some single strokes are now being detected with a decent accuracy, so I will improve the dataset a little more and then do a training with a high stepcount, hoping that this will be the last.
+After finishing the other stuff, I was able to do a training on the GPU with 2 more training images which did help a little. Since the single strokes were by far the biggest problem, I added another image with almost 800 Single Strokes and labeled all of them carefully by hand. After training with the new data using 10000 training steps instead of 2000 the results weren't much better. So I took a look at the data, there were some incorrect and inaccurate labels which I had to remove. I trained 2 more models with each being better than the last even with only 3000 and 2000 steps, but it's still not good enough. Some single strokes are now being detected with a decent accuracy, after improving the dataset just a little and doing a high-step training the accuracy is much better, but there's a lot of improvement possible for single stroke detection. But I can work with that result.
 
 ### Research Sources
 * https://github.com/tensorflow/models/tree/master/research/object_detection
@@ -79,3 +79,16 @@ Exporting the data was fairly simple using the pandas library, I used the names 
 ## Research Sources
 * https://pandas.pydata.org/docs/
 * https://www.delftstack.com/de/howto/python-pandas/export-pandas-dataframe-to-excel-file/
+
+# Developing the App
+
+## Process
+Since I have already written the code in python, I didn't want to use another language + TFLite for the Mobile App and hosting a Server for the Python Backend would be too costy. So after some research I found Kivy which is a GUI framework for python that can be exported as a mobile app. It's not the best looking solution, but that's not the focus for the project so I decided to go for it. It took some time to get into it, but then it wasn't too hard to build a camerastream and use the image taken for object detection.
+
+Exporting to Mobile is another story, since I was working on Windows I had to setup WSL to use Buildozer which doesn't work on Windows. Buildozer needs the app requirements (libraries), which wasn't too easy to define since there were a lot used and the TF Object Detection is not installed like a regular library, so I need to find workarounds.
+
+## Research Sources
+* https://realpython.com/mobile-app-kivy-python/
+* https://kivy.org/doc/stable/api-kivy.html
+* https://www.youtube.com/watch?v=LKispFFQ5GU
+* https://www.youtube.com/watch?v=pzsvN3fuBA0
