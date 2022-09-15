@@ -1,3 +1,4 @@
 Welcome to the Coffeelist wiki!
 
-You can find our pages for the documentation and the development process on the sidebar. 
+# [Development Process](https://github.com/lwsm99/Coffeelist/wiki/Development-process)
+# [Documentation](https://github.com/lwsm99/Coffeelist/wiki/Development-process)
