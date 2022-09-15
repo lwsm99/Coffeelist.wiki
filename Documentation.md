@@ -9,8 +9,8 @@ The `main.py` python file initiates the app and contains all the code for the GU
 
 ## detect_objects.py
 The `detect_objects.py` python file takes care of the object detection including names and strokes.
-* The `detect_names` function detects names using Tesseract, the data is then being cleaned up by ignoring low confidence rates and random detections that aren't names. After that a names list is built using the text, position and measurements.
-* The `detect_strokes` function is using our trained model and TensorFlow Object Detection to detect the strokes. Afterwards a objects list built with the same structure as the names list to easily assign each stroke to a name.
+* The `detect_names` function detects names using Tesseract, the data is then being cleaned up by ignoring low confidence rates and random detections that aren't names. After that a `names` list is built using the text, position and measurements.
+* The `detect_strokes` function is using our trained model and TensorFlow Object Detection to detect the strokes. Afterwards a `objects` list built with the same structure as the names list to easily assign each stroke to a name.
 * The `get_count_for_name` function takes both lists and compares the coordinates to assign each stroke to a name. Afterwards counting for each Block & Single stroke.
 * The `detect_fn` function is a helping function from TensorFlow to detect objects.
 
